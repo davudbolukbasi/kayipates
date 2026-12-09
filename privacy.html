@@ -23,7 +23,7 @@
 <ul>
 <li>Oyunda hesap açılmaz. Adını, e-postanı, telefonunu, fotoğraflarını, rehberini ya da kesin konumunu istemeyiz.</li>
 <li>Oyun verisi yalnızca sen izin verirsen gönderilir ve Ayarlar'dan her zaman kapatılabilir.</li>
-<li>Reklamlar yalnızca sen bir ödül için izlemeyi seçersen gösterilir.</li>
+<li>Reklamlar yalnızca sen bir ödül için izlemeyi seçersen gösterilir. Reklam altyapısı ise oyun açılınca başlar ve bir reklamı önceden hazırlar (ayrıntısı aşağıda).</li>
 <li>Verilerini satmayız.</li>
 </ul>
 
@@ -34,28 +34,38 @@
 <p>İlk açılışta oyun, oyunu geliştirmemize yardım etmek isteyip istemediğini sorar. Yalnızca "Gönder" dersen aşağıdaki bilgiler Unity Technologies'in Unity Analytics hizmetine gönderilir:</p>
 <ul>
 <li>Oyun içi olaylar: başlayan ve biten bölümler ve koşular, skor, mesafe, süre, canlanmalar, günlük hediye, izlenen ödüllü reklamlar, satın almaların sonucu (başarılı, başarısız), kazanılan ve harcanan oyun parası.</li>
-<li>Cihaz bilgisi: cihaz modeli, iOS sürümü, dil ve IP adresinden çıkarılan ülke.</li>
-<li>Unity'nin bu kurulum için ürettiği rastgele bir kimlik. Bu kimlik seni tanımlamaz; Apple'ın reklam kimliği (IDFA) toplanmaz.</li>
+<li>Satın almalar: Unity'nin satın alma altyapısı her satın almayı ürün, fiyat, para birimi, işlem numarası ve Apple'ın makbuzuyla kaydeder.</li>
+<li>Cihaz bilgisi: cihaz modeli, iOS sürümü, dil, IP adresinden çıkarılan ülke ve yaklaşık konum, hata ve performans bilgisi.</li>
+<li>Kimlikler: Unity'nin bu kurulum için ürettiği kimlik ve Apple'ın her geliştiriciye ayrı verdiği cihaz kimliği (IDFV). Bunlar adını ya da iletişim bilgini içermez, ama aynı cihazdan gelen olayları birbirine bağlar. Apple'ın reklam kimliği (IDFA) toplanmaz.</li>
 </ul>
 <p>Bu bilgileri oyunun zorluğunu ve ekonomisini dengelemek, oyuncuların nerede zorlandığını görmek ve hataları bulmak için kullanırız. Reklam ya da takip için kullanmayız. İzni Ayarlar &gt; "Oyun verisi paylaş" ile istediğin zaman kapatabilirsin; kapattığında gönderim durur ve Unity'ye bu cihazdan daha önce gönderilen verilerin silinmesi için istek gider. Unity'nin uygulamaları: <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Game Player and App User Privacy Policy</a>.</p>
 
 <h2>Reklamlar (Unity LevelPlay)</h2>
-<p>Oyunda zorunlu reklam yoktur. Bir ödül için (örneğin canlanma ya da ödülü ikiye katlama) reklam izlemeyi seçersen reklam Unity LevelPlay ve onun çalıştığı reklam ağları üzerinden gösterilir. Reklamı göstermek, ölçmek ve dolandırıcılığı önlemek için bu şirketler cihaz bilgisi, IP adresi (ve ondan çıkan yaklaşık konum) ve reklamla etkileşim bilgisi toplayabilir. Apple'ın reklam kimliği (IDFA) yalnızca iOS'un "takip izni" penceresinde izin verirsen paylaşılır; izin vermezsen reklamlar kişiselleştirilmez. Reklamsız paketi alan oyuncu ödülleri reklam izlemeden alır.</p>
+<p>Oyunda zorunlu reklam yoktur. Reklam yalnızca bir ödül için (örneğin canlanma ya da ödülü ikiye katlama) izlemeyi seçersen gösterilir ve Unity LevelPlay ile onun çalıştığı reklam ağları üzerinden gelir.</p>
+<p>Ödül düğmesine bastığında reklam hazır olsun diye LevelPlay oyun açılınca başlar ve bir reklamı önceden yükler. Bu sırada, hiç reklam izlemesen de, LevelPlay ve reklam ağları cihaz bilgisini, IP adresini (ve ondan çıkan yaklaşık konumu) ve Apple'ın her geliştiriciye ayrı verdiği cihaz kimliğini (IDFV) alabilir. Reklam izlersen reklamla etkileşim bilgisi de eklenir. Bu bilgiler reklamı göstermek, ölçmek ve dolandırıcılığı önlemek için kullanılır.</p>
+<p>LevelPlay başlamadan önce iOS bir kez "takip izni" sorar. Apple'ın reklam kimliği (IDFA) yalnızca izin verirsen paylaşılır. İzin vermezsen reklamlar reklam kimliğin ve uygulamalar arası takip kullanılarak kişiselleştirilmez. Bu cevabı iOS Ayarlar &gt; Gizlilik ve Güvenlik &gt; Takip bölümünden değiştirebilirsin.</p>
+<p>Reklamsız paketi alan oyuncu ödülleri reklam izlemeden alır. Onun cihazında LevelPlay hiç başlamaz ve takip izni sorulmaz.</p>
 
 <h2>Game Center</h2>
 <p>Lider tabloları ve başarımlar Apple'ın Game Center hizmetiyle çalışır. Game Center'a girersen skorların ve başarımların Apple'a gönderilir ve Game Center adınla öteki oyunculara görünebilir. Bu bilgileri Apple işler: <a href="https://www.apple.com/legal/privacy/">Apple Gizlilik Politikası</a>.</p>
 
 <h2>Satın almalar</h2>
-<p>Oyun içi satın almaları Apple yapar. Ödeme bilgilerin bize hiç ulaşmaz. Oyun, aynı satın almayı iki kez vermemek için yalnızca işlem numarasını cihazında tutar.</p>
+<p>Oyun içi satın almaları Apple yapar. Ödeme bilgilerin bize hiç ulaşmaz. Oyun, aynı satın almayı iki kez vermemek için işlem numarasını cihazında tutar. Oyun verisi paylaşımına izin verdiysen satın alma kaydı yukarıda anlatıldığı gibi Unity Analytics'e de gider.</p>
 
 <h2>Bildirimler</h2>
 <p>Günlük hediye hatırlatmaları yalnızca izin verirsen gösterilir ve cihazında planlanır. Bunun için hiçbir bilgi bize gönderilmez. Ayarlar'dan kapatabilirsin.</p>
+
+<h2>Verileri kimlerle paylaşıyoruz</h2>
+<p>Veri yalnızca bu politikada adı geçen hizmet sağlayıcılara gider: Unity Technologies (Unity Analytics ve Unity LevelPlay), LevelPlay'in çalıştığı reklam ağları ve Apple. Yalnızca verine bu politikadakiyle aynı ya da eşdeğer koruma sağlayan hizmetleri kullanırız. Her şirketin uygulamaları kendi gizlilik politikasında yazılıdır.</p>
+
+<h2>Saklama süresi</h2>
+<p>Biz sunucumuzda senin hakkında ayrı bir veri tutmayız. Cihazındaki bilgiler oyunu silene kadar orada kalır. Unity ve reklam ortakları aldıkları veriyi kendi gizlilik politikalarında yazan süre boyunca saklar. Oyun verisi paylaşımını kapattığında Unity'ye bu cihazın verilerinin silinmesi için istek gönderilir.</p>
 
 <h2>Çocuklar</h2>
 <p>Oyun 13 yaş ve üstü oyuncular için tasarlanmıştır. 13 yaşından küçük çocuklardan bilerek kişisel veri toplamayız. Böyle bir durum olduğunu düşünüyorsan bize yaz, gereğini yaparız.</p>
 
 <h2>Hakların</h2>
-<p>Bulunduğun ülkenin yasalarına göre (örneğin Türkiye'de KVKK, Avrupa'da GDPR) verilerine erişme, düzeltilmesini ya da silinmesini isteme ve itiraz etme hakkın vardır. Oyun seni tanıyan bilgi toplamadığı için en hızlı yol Ayarlar'daki "Oyun verisi paylaş" anahtarıdır. Başka bir talep için <a href="mailto:kayipates.destek@outlook.com">kayipates.destek@outlook.com</a> adresine yaz.</p>
+<p>Bulunduğun ülkenin yasalarına göre (örneğin Türkiye'de KVKK, Avrupa'da GDPR) verilerine erişme, düzeltilmesini ya da silinmesini isteme ve itiraz etme hakkın vardır. Oyun adını ya da iletişim bilgini toplamadığı için bir e-postayı cihazındaki verilerle eşleştiremeyiz; bu yüzden en hızlı yol Ayarlar'daki "Oyun verisi paylaş" anahtarıdır. Başka bir talep için <a href="mailto:kayipates.destek@outlook.com">kayipates.destek@outlook.com</a> adresine yaz.</p>
 
 <h2>Değişiklikler</h2>
 <p>Bu politika değişirse yeni hâli bu sayfada, yeni yürürlük tarihiyle yayınlanır.</p>
@@ -71,7 +81,7 @@
 <ul>
 <li>There are no accounts in the game. We never ask for your name, email, phone number, photos, contacts or precise location.</li>
 <li>Play data is sent only if you allow it, and you can turn it off in Settings at any time.</li>
-<li>Ads are shown only when you choose to watch one for a reward.</li>
+<li>Ads are shown only when you choose to watch one for a reward. The ad service itself starts when the game opens and gets an ad ready in advance (details below).</li>
 <li>We do not sell your data.</li>
 </ul>
 
@@ -79,31 +89,41 @@
 <p>Your progress (levels, stars, sparks and gems, characters), your settings and your purchase records are stored only on your device. They are not sent to us. Deleting the game deletes them too.</p>
 
 <h2>Play data (Unity Analytics)</h2>
-<p>On first launch the game asks whether you want to help us improve it. Only if you tap "Send" is the following sent to Unity Analytics, a service of Unity Technologies:</p>
+<p>On first launch the game asks whether you want to help us improve it. Only if you tap "Share" is the following sent to Unity Analytics, a service of Unity Technologies:</p>
 <ul>
 <li>Game events: levels and runs started and finished, score, distance, time, revives, the daily gift, rewarded ads watched, purchase results (success, failure), in-game currency earned and spent.</li>
-<li>Device information: device model, iOS version, language and the country derived from your IP address.</li>
-<li>A random ID that Unity creates for this installation. It does not identify you; Apple's advertising identifier (IDFA) is not collected.</li>
+<li>Purchases: Unity's purchasing system records each purchase with the product, price, currency, transaction number and Apple's receipt.</li>
+<li>Device information: device model, iOS version, language, the country and approximate location derived from your IP address, and error and performance information.</li>
+<li>Identifiers: an ID that Unity creates for this installation and Apple's identifier for vendors (IDFV), which is different for each developer. They do not contain your name or contact details, but they link events from the same device. Apple's advertising identifier (IDFA) is not collected.</li>
 </ul>
 <p>We use this to balance the game's difficulty and economy, to see where players get stuck and to find bugs. We do not use it for advertising or tracking. You can withdraw consent at any time in Settings &gt; "Share play data"; sending stops and Unity is asked to delete the data this device sent before. Unity's practices: <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Game Player and App User Privacy Policy</a>.</p>
 
 <h2>Ads (Unity LevelPlay)</h2>
-<p>The game has no forced ads. If you choose to watch an ad for a reward (for example a revive or doubling a reward), it is served through Unity LevelPlay and the ad networks it works with. To show and measure ads and to prevent fraud, these companies may collect device information, your IP address (and the approximate location derived from it) and how you interact with the ad. Apple's advertising identifier (IDFA) is shared only if you allow it in iOS's tracking prompt; if you do not, ads are not personalized. Players who buy the No Ads pack get rewards without watching ads.</p>
+<p>The game has no forced ads. An ad is shown only when you choose to watch one for a reward (for example a revive or doubling a reward), and it is served through Unity LevelPlay and the ad networks it works with.</p>
+<p>So that an ad is ready when you tap a reward button, LevelPlay starts when the game opens and loads one ad in advance. At that point, even if you never watch an ad, LevelPlay and the ad networks may receive device information, your IP address (and the approximate location derived from it) and Apple's identifier for vendors (IDFV). If you watch an ad, how you interact with it is added. This is used to show and measure ads and to prevent fraud.</p>
+<p>Before LevelPlay starts, iOS asks once for tracking permission. Apple's advertising identifier (IDFA) is shared only if you allow it. If you do not, ads are not personalized using your advertising ID or tracking across other apps. You can change your answer in iOS Settings &gt; Privacy &amp; Security &gt; Tracking.</p>
+<p>Players who buy the No Ads pack get rewards without watching ads. On their device LevelPlay never starts and the tracking question is not asked.</p>
 
 <h2>Game Center</h2>
 <p>Leaderboards and achievements use Apple's Game Center. If you sign in to Game Center, your scores and achievements are sent to Apple and may be visible to other players under your Game Center name. Apple handles this data: <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>.</p>
 
 <h2>Purchases</h2>
-<p>In-app purchases are processed by Apple. Your payment details never reach us. The game keeps only the transaction number on your device so that a purchase is never granted twice.</p>
+<p>In-app purchases are processed by Apple. Your payment details never reach us. The game keeps the transaction number on your device so that a purchase is never granted twice. If you allowed play data sharing, the purchase record also goes to Unity Analytics as described above.</p>
 
 <h2>Notifications</h2>
 <p>Daily gift reminders are shown only if you allow them and are scheduled on your device. Nothing is sent to us for this. You can turn them off in Settings.</p>
+
+<h2>Who we share data with</h2>
+<p>Data goes only to the service providers named in this policy: Unity Technologies (Unity Analytics and Unity LevelPlay), the ad networks LevelPlay works with, and Apple. We only use services that give your data the same or equal protection as this policy. Each company's practices are set out in its own privacy policy.</p>
+
+<h2>How long data is kept</h2>
+<p>We do not keep a separate copy of your data on our own servers. What is on your device stays there until you delete the game. Unity and the ad partners keep the data they receive for the periods stated in their own privacy policies. When you turn off play data sharing, Unity is asked to delete this device's data.</p>
 
 <h2>Children</h2>
 <p>The game is designed for players aged 13 and over. We do not knowingly collect personal data from children under 13. If you believe this has happened, contact us and we will act on it.</p>
 
 <h2>Your rights</h2>
-<p>Depending on where you live (for example GDPR in Europe or KVKK in Türkiye), you have the right to access, correct or delete your data and to object to its use. Since the game collects nothing that identifies you, the quickest way is the "Share play data" switch in Settings. For any other request, write to <a href="mailto:kayipates.destek@outlook.com">kayipates.destek@outlook.com</a>.</p>
+<p>Depending on where you live (for example GDPR in Europe or KVKK in Türkiye), you have the right to access, correct or delete your data and to object to its use. Since the game does not collect your name or contact details, we cannot match an email to the data on your device, so the quickest way is the "Share play data" switch in Settings. For any other request, write to <a href="mailto:kayipates.destek@outlook.com">kayipates.destek@outlook.com</a>.</p>
 
 <h2>Changes</h2>
 <p>If this policy changes, the new version is published on this page with a new effective date.</p>
